@@ -13,7 +13,7 @@ const settings: Record<Mood,{saturation:number;surfaceSaturation:number;secondar
 };
 export type TokenName = "background"|"surface"|"surfaceVariant"|"text"|"textMuted"|"primary"|"onPrimary"|"secondary"|"onSecondary"|"success"|"warning"|"error"|"outline"|"focus";
 export type Tokens = Record<TokenName,Hex>;
-type ContrastCheck = {foreground:TokenName;background:TokenName;ratio:number;threshold:Threshold;passes:boolean;usage:string};
+type ContrastCheck = {foreground:TokenName;background:TokenName;ratio:number;exactRatio:number;threshold:Threshold;passes:boolean;usage:string};
 const names: TokenName[] = ["background","surface","surfaceVariant","text","textMuted","primary","onPrimary","secondary","onSecondary","success","warning","error","outline","focus"];
 const backgrounds: TokenName[] = ["background","surface","surfaceVariant"];
 function makeMode(seed:Hex,mood:Mood,mode:Mode) {
@@ -43,7 +43,7 @@ function makeMode(seed:Hex,mood:Mood,mode:Mode) {
   const contrastChecks:ContrastCheck[] = [];
   const pair = (foreground:TokenName,background:TokenName,threshold:Threshold,usage:string) => {
     const exact = contrast(tokens[foreground],tokens[background]);
-    contrastChecks.push({foreground,background,ratio:roundedRatio(exact),threshold,passes:exact>=threshold,usage});
+    contrastChecks.push({foreground,background,ratio:roundedRatio(exact),exactRatio:exact,threshold,passes:exact>=threshold,usage});
   };
   for (const name of ["text","textMuted","primary","secondary","success","warning","error"] as const)
     for (const background of backgrounds) pair(name,background,4.5,"Normal text (WCAG AA)");
@@ -89,5 +89,5 @@ export function asDart(palette:Palette) {
 }
 export function pairReport(foreground:string,background:string,threshold:Threshold) {
   const fg = hex(foreground),bg=hex(background),actual=contrast(fg,bg),candidate=adjustForeground(fg,[bg],threshold);
-  return {foreground:fg,background:bg,ratio:roundedRatio(actual),threshold,passes:actual>=threshold,suggested:{foreground:candidate.color,ratio:roundedRatio(candidate.ratio),passes:candidate.passes,changed:candidate.changed},note:"A suggestion is not guaranteed for every threshold/background; use its passes flag."};
+  return {foreground:fg,background:bg,ratio:roundedRatio(actual),exactRatio:actual,threshold,passes:actual>=threshold,suggested:{foreground:candidate.color,ratio:roundedRatio(candidate.ratio),exactRatio:candidate.ratio,passes:candidate.passes,changed:candidate.changed},note:"A suggestion is not guaranteed for every threshold/background; use its passes flag."};
 }
