@@ -4,6 +4,8 @@
 
 **Start with one color. Build a complete design system.**
 
+[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/palettecraft-mcp?style=flat-square&label=GitHub%20stars)](https://github.com/ahmedsaeed1-eng/palettecraft-mcp/stargazers)
+
 ![Generated light and dark swatches, three real seed and mood combinations](assets/palette-gallery.svg)
 
 *Gallery: these six palettes come from actual runs of the project. The
