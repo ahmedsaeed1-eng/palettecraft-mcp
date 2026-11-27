@@ -22,6 +22,10 @@ test("actual MCP stdio tools validate inputs and return deterministic palette an
     const contrast=await client.callTool({name:"check_contrast",arguments:{foreground:"#777777",background:"#FFFFFF"}});
     assert.equal(contrast.structuredContent.passes,false);
     assert.equal(contrast.structuredContent.suggested.passes,true);
+    assert(contrast.structuredContent.exactRatio<4.5);
+    const impossible=await client.callTool({name:"check_contrast",arguments:{foreground:"#AAAAAA",background:"#777777",threshold:7}});
+    assert.equal(impossible.structuredContent.suggested.passes,false);
+    assert(impossible.structuredContent.suggested.exactRatio<7);
     const rejected=await client.callTool({name:"generate_palette",arguments:{seed:"red"}});
     assert.equal(rejected.isError,true);
     const invalid=await client.callTool({name:"check_contrast",arguments:{foreground:"#FFFFFF",background:"#000000",threshold:5}});
