@@ -86,7 +86,8 @@ Output is structured JSON with `light` and `dark` objects. Each has
 `tokens`, `contrastChecks`, and a pass-count `summary`. The `exports`
 object contains the requested integration snippets. JSON mode returns the
 tokens and checks without additional snippet strings. Every check reports
-the semantic foreground/background, ratio, threshold, pass flag, and usage.
+the semantic foreground/background, rounded `ratio`, unrounded `exactRatio`,
+threshold, pass flag, and usage.
 
 ### check_contrast
 
@@ -103,7 +104,7 @@ Example input:
 ```
 
 The input fails the 4.5:1 threshold. The tool returns a measured
-suggestion, its ratio, and its own `passes` flag. A suggestion can fail
+suggestion, its rounded and unrounded ratio, and its own `passes` flag. A suggestion can fail
 when the requested threshold is mathematically impossible for the chosen
 background; the tool does not label it as a pass.
 
@@ -223,13 +224,17 @@ technology. Never communicate status using color alone.
 
 ```bash
 npm ci
+npm run typecheck
+npm run format:check
 npm test
 ```
 
 Tests cover reference luminance values, unrounded threshold decisions,
 hex/HSL conversion, feasible and impossible contrast adjustments,
-45 seed/mood combinations across both themes, export consistency, and a
-real MCP client/server exchange including schema validation.
+45 reference seed/mood combinations and 250 additional deterministic
+sample combinations across both themes, export consistency (including Flutter
+error-label contrast), and a real MCP client/server exchange including schema
+validation. CI gates TypeScript and source whitespace on Node 20 and 22.
 Flutter and Tailwind snippets are inspected for token consistency; this
 test suite does not compile a Flutter app or build a Tailwind project.
 
