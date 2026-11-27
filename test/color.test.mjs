@@ -20,6 +20,9 @@ test("hex validation, normalization and HSL round-trip",()=>{
   assert.equal(hex("#aBcDeF"),"#ABCDEF");
   for(const value of ["abc","#abc","#AABBCCDD","red","url(x)","#ZZZZZZ","#123456\n"])
     assert.throws(()=>hex(value));
+  assert.throws(()=>hex(null));
+  assert.throws(()=>fromHsl(Number.NaN,50,50));
+  assert.throws(()=>fromHsl(20,Number.POSITIVE_INFINITY,30));
 });
 
 test("foreground adjustment preserves passing color and measures its result",()=>{
@@ -35,6 +38,8 @@ test("foreground adjustment preserves passing color and measures its result",()=
   const multi=adjustForeground("#D0D0D0",["#FFFFFF","#F0F0F0"],4.5);
   assert(multi.passes);
   assert(contrast(multi.color,"#FFFFFF")>=4.5 && contrast(multi.color,"#F0F0F0")>=4.5);
+  assert.throws(()=>adjustForeground("#FFFFFF",[],4.5));
+  assert.throws(()=>adjustForeground("#FFFFFF",["#000000"],5));
 });
 
 test("five moods and varied seeds generate deterministic, verified semantic color pairs",()=>{
@@ -52,6 +57,7 @@ test("five moods and varied seeds generate deterministic, verified semantic colo
           const actual=contrast(tokens[check.foreground],tokens[check.background]);
           assert.equal(check.passes,actual>=check.threshold);
           assert.equal(check.ratio,Number(actual.toFixed(3)));
+          assert.equal(check.exactRatio,actual);
         }
       }
       assert.notEqual(result.light.tokens.background,result.dark.tokens.background);
@@ -74,4 +80,23 @@ test("CSS, Tailwind and Dart exports consistently use the generated tokens",()=>
   const measured=pairReport("#777777","#FFFFFF",4.5);
   assert.equal(measured.passes,false);
   assert.equal(measured.suggested.passes,true);
+  assert.equal(measured.exactRatio,contrast(measured.foreground,measured.background));
+  assert.equal(measured.suggested.exactRatio,contrast(measured.suggested.foreground,measured.background));
+  for(const [mode,block] of [["light",dart.split("final paletteCraftDark")[0]],["dark",dart.split("final paletteCraftDark")[1]]]){
+    const color=block.match(/onError: Color\(0xFF([A-F0-9]{6})\)/)?.[1];
+    assert(color);
+    assert(contrast("#"+color,p[mode].tokens.error)>=4.5);
+  }
+});
+
+test("additional deterministic seed samples preserve all advertised pairs",()=>{
+  let state=0x51c0ffee;
+  for(let i=0;i<50;i++){
+    state=(Math.imul(state,1664525)+1013904223)>>>0;
+    const seed="#"+(state&0xffffff).toString(16).padStart(6,"0");
+    for(const mood of MOODS) {
+      const p=generate(seed,mood);
+      assert(p.light.summary.allPass && p.dark.summary.allPass,JSON.stringify({seed,mood}));
+    }
+  }
 });
