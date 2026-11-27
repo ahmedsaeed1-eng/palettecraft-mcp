@@ -3,7 +3,7 @@ type RGB = readonly [number, number, number];
 type HSL = readonly [number, number, number];
 export const HEX_PATTERN = /^#[\da-fA-F]{6}$/;
 export function hex(value: string): Hex {
-  if (!HEX_PATTERN.test(value)) throw new Error("Use an opaque #RRGGBB color.");
+  if (typeof value !== "string" || !HEX_PATTERN.test(value)) throw new Error("Use an opaque #RRGGBB color.");
   return value.toUpperCase() as Hex;
 }
 export function rgb(value: string): RGB {
@@ -21,6 +21,8 @@ export function hsl(value: string): HSL {
   return [hueWrap(hue * 60), saturation * 100, light * 100];
 }
 export function fromHsl(hue: number, saturation: number, lightness: number): Hex {
+  if (![hue, saturation, lightness].every(Number.isFinite))
+    throw new Error("HSL components must be finite numbers.");
   const h = hueWrap(hue) / 60, s = clamp(saturation, 0, 100) / 100, l = clamp(lightness, 0, 100) / 100;
   const c = (1 - Math.abs(2 * l - 1)) * s, x = c * (1 - Math.abs(h % 2 - 1)), m = l - c / 2;
   const base = h < 1 ? [c,x,0] : h < 2 ? [x,c,0] : h < 3 ? [0,c,x] : h < 4 ? [0,x,c] : h < 5 ? [x,0,c] : [c,0,x];
@@ -47,7 +49,8 @@ export function roundedRatio(n: number): number {return Number(n.toFixed(3));}
  */
 export function adjustForeground(value: string, backgrounds: readonly string[], minimum: Threshold = 4.5) {
   const original = hex(value);
-  if (!backgrounds.length) throw new Error("At least one background is required.");
+  if (!Array.isArray(backgrounds) || !backgrounds.length) throw new Error("At least one background is required.");
+  if (minimum !== 3 && minimum !== 4.5 && minimum !== 7) throw new Error("Unsupported contrast threshold.");
   const normalizedBackgrounds = backgrounds.map(hex);
   const [h,s,l] = hsl(original);
   const backgroundLuminances = normalizedBackgrounds.map(luminance);
