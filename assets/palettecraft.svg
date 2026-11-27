@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="680" height="200" viewBox="0 0 680 200" role="img" aria-labelledby="title desc">
+  <title id="title">PaletteCraft MCP</title>
+  <desc id="desc">An original logo of overlapping emerald, blue and purple color swatches beside the project name.</desc>
+  <defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#102036"/><stop offset="1" stop-color="#11152b"/></linearGradient></defs>
+  <rect x="2" y="2" width="676" height="196" rx="27" fill="url(#bg)" stroke="#354762" stroke-width="2"/>
+  <g transform="translate(48 43)">
+    <rect x="0" y="12" width="70" height="98" rx="13" transform="rotate(-15 35 60)" fill="#107C76"/>
+    <rect x="25" y="5" width="70" height="98" rx="13" transform="rotate(7 60 54)" fill="#348AE4"/>
+    <rect x="49" y="2" width="70" height="98" rx="13" transform="rotate(28 84 51)" fill="#8953DF"/>
+    <circle cx="86" cy="75" r="7" fill="#F2E8FF"/>
+  </g>
+  <text x="205" y="91" fill="#F2F7FF" font-family="system-ui,sans-serif" font-size="42" font-weight="750">PaletteCraft</text>
+  <rect x="206" y="111" width="52" height="25" rx="7" fill="#207C77"/>
+  <text x="232" y="128" text-anchor="middle" fill="white" font-family="monospace" font-size="13" font-weight="700">MCP</text>
+  <text x="272" y="129" fill="#B4C6DB" font-family="system-ui,sans-serif" font-size="15">Design tokens with measured contrast</text>
+</svg>
