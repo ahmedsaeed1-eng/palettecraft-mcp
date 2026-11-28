@@ -1,0 +1,21 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.ahmedsaeed1-eng/palettecraft-mcp",
+  "title": "PaletteCraft MCP",
+  "description": "Deterministic light/dark color tokens and measured contrast checks.",
+  "repository": {
+    "url": "https://github.com/ahmedsaeed1-eng/palettecraft-mcp",
+    "source": "github"
+  },
+  "version": "0.1.0",
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "palettecraft-mcp",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@
 
 **Start with one color. Build a complete design system.**
 
-[![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/palettecraft-mcp?style=flat-square&label=GitHub%20stars)](https://github.com/ahmedsaeed1-eng/palettecraft-mcp/stargazers)
+[![Palette tests](https://github.com/ahmedsaeed1-eng/palettecraft-mcp/actions/workflows/ci.yml/badge.svg?branch=main&event=push)](https://github.com/ahmedsaeed1-eng/palettecraft-mcp/actions/workflows/ci.yml?query=branch%3Amain+event%3Apush) [![GitHub stars](https://img.shields.io/github/stars/ahmedsaeed1-eng/palettecraft-mcp?style=flat-square&label=GitHub%20stars)](https://github.com/ahmedsaeed1-eng/palettecraft-mcp/stargazers) [![MIT license](https://img.shields.io/badge/license-MIT-6e4f9f?style=flat-square)](LICENSE) [![Node.js 20+](https://img.shields.io/badge/Node.js-20%2B-43853d?style=flat-square&logo=node.js&logoColor=white)](package.json)
 
 ![Generated light and dark swatches, three real seed and mood combinations](assets/palette-gallery.svg)
 
@@ -27,6 +27,26 @@ using them in a UI.
 - Local computation only. No hosted service, API key, model, telemetry,
   arbitrary code execution, or network request from the tools.
 - Genuine MCP stdio via the official TypeScript SDK.
+
+## Package installation
+
+Once this version is published to npm by the repository maintainer, register
+the pinned local stdio server directly with Codex:
+
+```sh
+codex mcp add palettecraft -- npx --yes palettecraft-mcp@0.1.0
+```
+
+Or install the exact release and use the installed command:
+
+```sh
+npm install -g palettecraft-mcp@0.1.0
+codex mcp add palettecraft -- palettecraft-mcp
+```
+
+The package metadata declares the MCP Registry identity
+`io.github.ahmedsaeed1-eng/palettecraft-mcp`. The official registry entry is a separate
+publication step after npm release; local stdio use does not require it.
 
 ## Quick start
 

@@ -11,7 +11,8 @@
     "README.md",
     "LICENSE",
     "THIRD_PARTY.md",
-    "assets/"
+    "assets/",
+    "server.json"
   ],
   "scripts": {
     "build": "tsc",
@@ -52,5 +53,10 @@
   "bugs": {
     "url": "https://github.com/ahmedsaeed1-eng/palettecraft-mcp/issues"
   },
-  "homepage": "https://github.com/ahmedsaeed1-eng/palettecraft-mcp#readme"
+  "homepage": "https://github.com/ahmedsaeed1-eng/palettecraft-mcp#readme",
+  "mcpName": "io.github.ahmedsaeed1-eng/palettecraft-mcp",
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
 }
