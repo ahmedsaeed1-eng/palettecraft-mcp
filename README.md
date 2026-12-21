@@ -265,3 +265,5 @@ No accounts or secrets are necessary.
 MIT. Original design-token and contrast code by Ahmed Saeed.
 See [THIRD_PARTY.md](THIRD_PARTY.md) for independent dependency licenses and
 the referenced W3C specification.
+
+CSS and Tailwind exports follow the OS color scheme. Explicit light or dark root themes take precedence.
