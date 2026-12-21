@@ -100,3 +100,14 @@ test("additional deterministic seed samples preserve all advertised pairs",()=>{
     }
   }
 });
+
+test("system dark preference only changes roots without an explicit theme",()=>{
+  const p=generate("#0F766E");
+  const css=asCss(p);
+  const [explicit,automatic]=css.split("@media (prefers-color-scheme: dark)");
+  assert.match(explicit,/\[data-theme="light"\]/);
+  assert.match(explicit,/\[data-theme="dark"\]/);
+  assert.match(automatic,/:root:not\(\[data-theme="light"\]\):not\(\[data-theme="dark"\]\)/);
+  assert(automatic.includes("--pc-background: "+p.dark.tokens.background));
+  assert(asTailwind(p).includes(automatic));
+});

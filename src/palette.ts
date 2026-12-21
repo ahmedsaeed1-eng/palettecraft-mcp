@@ -65,7 +65,9 @@ export type Palette = ReturnType<typeof generate>;
 const cssName = (name:TokenName) => name.replace(/[A-Z]/g,x=>"-"+x.toLowerCase());
 export function asCss(palette:Palette) {
   const block = (selector:string,tokens:Tokens) => selector+" {\n"+names.map(name=>"  --pc-"+cssName(name)+": "+tokens[name]+";").join("\n")+"\n}";
-  return [block(":root, [data-theme=\"light\"]",palette.light.tokens),block("[data-theme=\"dark\"]",palette.dark.tokens)].join("\n\n")+"\n";
+  return [block(":root, [data-theme=\"light\"]",palette.light.tokens),block("[data-theme=\"dark\"]",palette.dark.tokens),
+    "@media (prefers-color-scheme: dark) {\n"+block(":root:not([data-theme=\"light\"]):not([data-theme=\"dark\"])",palette.dark.tokens).split("\n").map(line=>"  "+line).join("\n")+"\n}"
+  ].join("\n\n")+"\n";
 }
 export function asTailwind(palette:Palette) {
   return '@import "tailwindcss";\n\n'+asCss(palette)+'\n@theme inline {\n'+names.map(name=>"  --color-pc-"+cssName(name)+": var(--pc-"+cssName(name)+");").join("\n")+'\n}\n';
